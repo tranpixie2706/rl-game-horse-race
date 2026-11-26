@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Golden Horse Race – Vegas Club E-Roulette</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,600;0,700;0,800;1,300&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --espresso:#624f3d; --hero-b:#4b3b2d; --hero-c:#3d3025;
+    --ui-bg:#efede7; --ui-bg-2:#faf8f4; --ui-cream:#f0e9d8; --ui-cream-2:#f7f0d5;
+    --ui-text:#4d3d2e; --ui-text-2:#76634f; --ui-line:#e6dfcf;
+    --gold-hi:#f8dd93; --gold-lo:#dcae48; --gold-deep:#a8791f;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;font-family:Montserrat,sans-serif;background:#2a2019;display:flex;justify-content:center;color:var(--ui-text)}
+  .app{width:100%;max-width:430px;min-height:100vh;background:linear-gradient(180deg,var(--ui-bg),var(--ui-bg-2));display:flex;flex-direction:column;position:relative;overflow:hidden}
+  .hero{background:radial-gradient(circle at 85% 10%,rgba(241,202,109,.35),transparent 45%),linear-gradient(160deg,var(--espresso),var(--hero-b) 55%,var(--hero-c));border-radius:0 0 36px 36px;padding:22px 20px;color:#fff;display:flex;flex-direction:column;gap:10px;box-shadow:0 22px 44px -26px rgba(60,40,20,.65)}
+  .hero-top{display:flex;justify-content:space-between;align-items:center}
+  .eyebrow{font-size:11px;letter-spacing:2px;font-weight:600;color:rgba(255,255,255,.88)}
+  .pill{font-size:11px;font-weight:600;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
+  .title{font-size:30px;line-height:1;font-weight:800;letter-spacing:.5px}
+  .gold{background:linear-gradient(180deg,var(--gold-hi),var(--gold-lo));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{font-size:12px;font-weight:300;font-style:italic;color:rgba(255,255,255,.88)}
+  .screen{padding:16px 16px 24px;display:flex;flex-direction:column;gap:14px;flex:1}
+  .h2{font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+  .muted{font-size:12px;font-weight:300;line-height:18px;color:var(--ui-text-2)}
+  .tiny{font-size:10px;font-weight:300;text-align:center;color:var(--ui-text-2)}
+  button{font-family:inherit;cursor:pointer;transition:transform .12s}
+  button:active{transform:scale(.97)}
+  button:focus-visible{outline:2px solid var(--espresso);outline-offset:2px}
+  .row{display:flex;align-items:center;gap:12px;padding:10px 12px;border:0;border-bottom:1px solid var(--ui-line);background:transparent;text-align:left;color:var(--ui-text);width:100%}
+  .row.sel{background:rgba(255,255,255,.92);border-radius:18px;box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(98,79,61,.12),0 8px 22px -12px rgba(98,79,61,.38)}
+  .badge{border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}
+  .btn{height:48px;border:0;border-radius:999px;font-size:14px;font-weight:700;letter-spacing:1px;width:100%}
+  .btn-dark{color:#fff;background:linear-gradient(160deg,var(--espresso),var(--hero-c));box-shadow:0 10px 22px -12px rgba(98,79,61,.8)}
+  .btn-gold{color:var(--ui-text);background:linear-gradient(180deg,var(--gold-hi),var(--gold-lo));box-shadow:0 10px 22px -12px rgba(168,121,31,.55),inset 0 1px 0 #fff}
+  .btn:disabled{opacity:.45;cursor:default}
+  .card{background:#fff;border-radius:18px;padding:14px;box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(98,79,61,.08),0 8px 22px -12px rgba(98,79,61,.38);display:flex;flex-direction:column;gap:8px}
+  .lane{position:relative;height:34px;border-radius:999px;background:var(--ui-cream)}
+  .lane.mine{background:var(--ui-cream-2)}
+  .ticks{position:absolute;inset:0;display:flex;padding:0 14px}
+  .ticks span{flex:1;border-right:1px dashed var(--ui-line)}
+  .finish{position:absolute;right:0;top:0;bottom:0;width:6px;border-radius:0 999px 999px 0;background:repeating-linear-gradient(180deg,var(--espresso) 0 4px,#fff 4px 8px)}
+  .tok{position:absolute;top:3px;width:28px;height:28px;font-size:12px;transition:left .45s cubic-bezier(.3,1.3,.5,1)}
+  .spins{display:flex;gap:6px;flex-wrap:wrap}
+  .chip{width:38px;padding:6px 0;border-radius:999px;background:var(--ui-cream);display:flex;flex-direction:column;align-items:center;gap:1px}
+  .chip b{font-size:13px}.chip i{font-style:normal;font-size:9px;font-weight:600;color:var(--ui-text-2)}
+  .me{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;background:linear-gradient(160deg,var(--espresso),var(--hero-c));color:#fff}
+  .toast{position:absolute;left:16px;right:16px;top:150px;padding:12px 16px;border-radius:22px;background:rgba(250,248,244,.95);box-shadow:inset 0 1px 0 #fff,0 12px 30px -10px rgba(60,40,20,.5);font-size:13px;font-weight:600;text-align:center;opacity:0;transform:translateY(-10px);transition:opacity .25s,transform .35s cubic-bezier(.3,1.4,.5,1);pointer-events:none}
+  .toast.show{opacity:1;transform:none}
+  .prize{width:100%;padding:18px;border-radius:24px;background:var(--ui-cream);box-shadow:0 10px 22px -12px rgba(168,121,31,.55),inset 0 1px 0 #fff;display:flex;flex-direction:column;gap:6px;text-align:center}
+  .rules{font-size:12px;font-weight:300;line-height:19px;color:var(--ui-text-2);margin:0;padding-left:18px}
+  details summary{font-size:12px;font-weight:700;letter-spacing:1px;cursor:pointer;color:var(--espresso)}
+  @media (prefers-reduced-motion:reduce){.tok,.toast,button{transition:none}}
+</style>
+</head>
+<body>
+<main class="app">
+  <header class="hero">
+    <div class="hero-top">
+      <span class="eyebrow">E-ROULETTE ZONE</span>
+      <span class="pill" id="status">STARTS IN 04:32</span>
+    </div>
+    <div class="title">GOLDEN<br><span class="gold" style="font-size:38px">HORSE RACE</span></div>
+    <div class="sub">Race #12 · 4 steps · max 15 spins (~15 min)</div>
+  </header>
+  <section id="view" class="screen"></section>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</main>
+
+<script>
+  // ---- Config ----
+  const TRACK = 4;            // steps to the finish line
+  const MAX_SPINS = 15;       // race ends after this many spins
+  const CHECKPOINT = 5;       // spins revealed per checkpoint
+  const POOL = '$500 pool';   // [YOUR POOL]
+  const HORSES = [
+    { id: 1, name: 'Golden Mane',    range: '1–6',   color: '#f1ca6d', ink: '#3d3025', riders: 9 },
+    { id: 2, name: 'Saigon Star',    range: '7–12',  color: '#c4b799', ink: '#3d3025', riders: 6 },
+    { id: 3, name: 'Lucky Dragon',   range: '13–18', color: '#9c8570', ink: '#ffffff', riders: 11 },
+    { id: 4, name: 'Midnight Silk',  range: '19–24', color: '#3d3025', ink: '#f8dd93', riders: 5 },
+    { id: 5, name: 'Champagne Dash', range: '25–30', color: '#ddd6cb', ink: '#3d3025', riders: 8 },
+    { id: 6, name: 'Silver Arrow',   range: '31–36', color: '#8d8f92', ink: '#ffffff', riders: 7 }
+  ];
+
+  // ---- State ----
+  let S, prevPos = [];
+  function resetState() {
+    prevPos = [];
+    S = { screen: 'pick', picked: null, pos: [0,0,0,0,0,0], spins: [], checkpoint: 0, running: false, winners: [] };
+  }
+  resetState();
+
+  const $view = document.getElementById('view');
+  const $status = document.getElementById('status');
+  const $toast = document.getElementById('toast');
+  let toastTimer, stepTimer;
+
+  function toast(msg) {
+    clearTimeout(toastTimer);
+    $toast.textContent = msg;
+    $toast.classList.add('show');
+    toastTimer = setTimeout(() => $toast.classList.remove('show'), 2600);
+  }
+  const horse = (id) => HORSES[id - 1];
+  const badge = (h, size, font) =>
+    `<span class="badge" style="width:${size}px;height:${size}px;font-size:${font}px;background:${h.color};color:${h.ink}">${h.id}</span>`;
+
+  // ---- Screens ----
+  function renderPick() {
+    $view.innerHTML = `
+      <div style="display:flex;flex-direction:column;gap:4px">
+        <div class="h2">Pick your horse</div>
+        <div class="muted">Each horse owns 6 numbers. Every spin that lands on one of them moves it 1 step. A zero pushes the leader back.</div>
+      </div>
+      <div>${HORSES.map(h => `
+        <button class="row ${S.picked === h.id ? 'sel' : ''}" data-pick="${h.id}" aria-pressed="${S.picked === h.id}">
+          ${badge(h, 34, 14)}
+          <span style="display:flex;flex-direction:column;gap:2px;flex:1">
+            <span style="font-size:14px;font-weight:700">${h.name}</span>
+            <span class="muted">Numbers ${h.range}</span>
+          </span>
+          <span style="font-size:11px;font-weight:600;color:var(--espresso)">${h.riders} riders</span>
+        </button>`).join('')}
+      </div>
+      <button class="btn btn-dark" id="join" ${S.picked ? '' : 'disabled'}>JOIN THE RACE</button>
+      <div class="tiny">Free to join for members playing in the zone · min. [X] PTS during the race</div>
+      <details>
+        <summary>HOW IT WORKS</summary>
+        <ul class="rules">
+          <li>First horse to reach ${TRACK} steps wins.</li>
+          <li>Zero (0): the leading horse(s) move back 1 step.</li>
+          <li>After ${MAX_SPINS} spins the leader wins; tied leaders share the pool.</li>
+          <li>Updates at spins ${CHECKPOINT}, ${CHECKPOINT * 2} and ${CHECKPOINT * 3}.</li>
+          <li>Results follow the official e-roulette game history.</li>
+        </ul>
+      </details>`;
+    $view.querySelectorAll('[data-pick]').forEach(b =>
+      b.onclick = () => { S.picked = +b.dataset.pick; render(); });
+    document.getElementById('join').onclick = () => { if (S.picked) { S.screen = 'race'; render(); } };
+  }
+
+  function renderRace() {
+    const max = Math.max(...S.pos);
+    const order = S.pos.map((p, i) => ({ p, i })).sort((a, b) => b.p - a.p);
+    const mine = horse(S.picked);
+    const myPos = S.pos[S.picked - 1];
+    const rank = order.findIndex(o => o.i === S.picked - 1);
+    const ord = ['1st','2nd','3rd','4th','5th','6th'][rank];
+    const gap = myPos === max ? (max === 0 ? 'Waiting for the gate' : 'You are leading!') : `${max - myPos} step(s) behind`;
+    const ticks = Array.from({ length: TRACK }, () => '<span></span>').join('');
+    $view.innerHTML = `
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:baseline">
+          <span style="font-size:12px;font-weight:700;letter-spacing:1px">THE TRACK</span>
+          <span class="muted" style="font-size:11px">Checkpoint ${S.checkpoint}/3 · ${S.spins.length}/${MAX_SPINS} spins</span>
+        </div>
+        ${HORSES.map((h, i) => {
+          const isMine = S.picked === h.id;
+          const ring = isMine ? '0 0 0 2px #fff,0 0 0 4px #624f3d'
+            : (S.pos[i] === max && max > 0 ? '0 0 0 2px #fff,0 0 0 4px #dcae48' : '0 2px 6px rgba(40,25,10,.25)');
+          return `<div class="lane ${isMine ? 'mine' : ''}" aria-label="${h.name}: ${S.pos[i]} of ${TRACK} steps">
+            <div class="ticks">${ticks}</div><div class="finish"></div>
+            <div class="badge tok" data-tok="${i}" style="left:calc((100% - 34px) * ${(prevPos[i] ?? S.pos[i]) / TRACK});background:${h.color};color:${h.ink};box-shadow:${ring}">${h.id}</div>
+          </div>`;
+        }).join('')}
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <span style="font-size:11px;font-weight:600;letter-spacing:1px;color:var(--ui-text-2)">LAST SPINS</span>
+        <div class="spins">${S.spins.length ? S.spins.slice(-8).reverse().map(n =>
+          `<span class="chip"><b>${n}</b><i>${n === 0 ? 'ZERO' : 'H' + Math.ceil(n / 6)}</i></span>`).join('')
+          : '<span class="muted">No spins yet</span>'}</div>
+      </div>
+      <div class="me">
+        ${badge(mine, 40, 16)}
+        <span style="display:flex;flex-direction:column;gap:2px;flex:1">
+          <span style="font-size:11px;font-weight:300;color:rgba(255,255,255,.8)">You ride</span>
+          <span style="font-size:15px;font-weight:700">${mine.name}</span>
+        </span>
+        <span style="display:flex;flex-direction:column;align-items:flex-end">
+          <span class="gold" style="font-size:26px;font-weight:800;line-height:1">${ord}</span>
+          <span style="font-size:10px;font-weight:300;color:rgba(255,255,255,.8)">${gap}</span>
+        </span>
+      </div>
+      <button class="btn btn-gold" id="run" ${S.running ? 'disabled' : ''}>${S.running ? 'RACING…' : 'RUN NEXT CHECKPOINT'}</button>
+      <div class="tiny" style="margin-top:-6px">Demo: host uploads a photo of the history board → race jumps ${CHECKPOINT} spins</div>`;
+    document.getElementById('run').onclick = runCheckpoint;
+    // animate tokens from their previous spot to the new one
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      $view.querySelectorAll('[data-tok]').forEach(el => {
+        el.style.left = `calc((100% - 34px) * ${S.pos[+el.dataset.tok] / TRACK})`;
+      });
+    }));
+    prevPos = S.pos.slice();
+  }
+
+  function renderFinish() {
+    const ws = S.winners.map(horse);
+    const won = S.winners.includes(S.picked);
+    const tie = ws.length > 1;
+    const riders = ws.reduce((a, h) => a + h.riders, 0);
+    const title = tie ? ws.map(h => h.name).join(' & ') + ' tie!' : ws[0].name + ' wins!';
+    $view.innerHTML = `
+      <div style="display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;padding-top:12px">
+        <span style="font-size:12px;font-weight:600;letter-spacing:2px;color:var(--ui-text-2)">${S.spins.length >= MAX_SPINS && !S.pos.some(p => p >= TRACK) ? 'TIME! LEADER TAKES IT' : 'PHOTO FINISH'}</span>
+        <div style="display:flex;gap:12px">${ws.map(h =>
+          `<span class="badge" style="width:${tie ? 76 : 96}px;height:${tie ? 76 : 96}px;font-size:${tie ? 32 : 42}px;background:${h.color};color:${h.ink};box-shadow:0 0 0 6px #fff,0 0 0 8px #dcae48,0 20px 40px -18px rgba(98,79,61,.7)">${h.id}</span>`).join('')}</div>
+        <span style="font-size:22px;font-weight:800;text-transform:uppercase">${title}</span>
+        <span class="muted">after ${S.spins.length} spins</span>
+        <div class="prize">
+          <span style="font-size:13px;font-weight:700">${won ? 'Your horse won! You share the' : 'Not this time — thanks for riding'}</span>
+          <span style="font-size:22px;font-weight:800;color:var(--gold-deep)">${won ? POOL : '+[X] bonus PTS'}</span>
+          <span class="muted" style="font-size:11px">${won ? `Split equally among ${riders} riders · max [$Y] per rider · credited as Free Play` : 'Every qualified rider gets a consolation. Next race opens in 5 min.'}</span>
+        </div>
+        <button class="btn btn-dark" id="again">NEXT RACE</button>
+      </div>`;
+    document.getElementById('again').onclick = () => { resetState(); render(); };
+  }
+
+  function render() {
+    $status.textContent = S.screen === 'pick' ? 'STARTS IN 04:32'
+      : S.screen === 'race' ? `LIVE · SPIN ${S.spins.length}` : 'FINISHED';
+    if (S.screen === 'pick') renderPick();
+    else if (S.screen === 'race') renderRace();
+    else renderFinish();
+  }
+
+  // ---- Race engine ----
+  function applySpin(r) {
+    if (r === 0) {
+      const max = Math.max(...S.pos);
+      if (max > 0) S.pos = S.pos.map(p => p === max ? p - 1 : p);
+    } else {
+      S.pos[Math.ceil(r / 6) - 1] += 1;
+    }
+    S.spins.push(r);
+  }
+
+  function finish(winners) {
+    S.running = false;
+    S.winners = winners;
+    S.checkpoint = Math.min(3, S.checkpoint + 1);
+    render();
+    setTimeout(() => { S.screen = 'finish'; render(); }, 1100);
+  }
+
+  function runCheckpoint() {
+    if (S.running) return;
+    S.running = true;
+    render();
+    let n = 0;
+    const step = () => {
+      applySpin(Math.floor(Math.random() * 37));   // demo: replace with real spin results from host input
+      n++;
+      const done = S.pos.findIndex(p => p >= TRACK);
+      if (done >= 0) return finish([done + 1]);
+      if (S.spins.length >= MAX_SPINS) {
+        const max = Math.max(...S.pos);
+        return finish(S.pos.map((p, i) => p === max ? i + 1 : 0).filter(Boolean));
+      }
+      if (n < CHECKPOINT) { render(); stepTimer = setTimeout(step, 380); return; }
+      S.running = false;
+      S.checkpoint += 1;
+      render();
+      const lead = S.pos.indexOf(Math.max(...S.pos));
+      toast(`Checkpoint ${S.checkpoint} · ${HORSES[lead].name} leads the pack!`);
+    };
+    step();
+  }
+
+  render();
+</script>
+</body>
+</html>
